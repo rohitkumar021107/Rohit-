@@ -30,69 +30,69 @@ export default function Landing() {
   };
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col bg-saas-mesh min-h-screen">
       {/* Hero Section */}
-      <section id="hero" className="relative pt-32 pb-44 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-blue-50/50 via-white to-white -z-10" />
-        <div className="absolute top-0 right-0 -translate-y-12 translate-x-12 w-[600px] h-[600px] bg-blue-100/40 rounded-full blur-3xl opacity-50 animate-pulse" />
-        <div className="absolute bottom-0 left-0 translate-y-12 -translate-x-12 w-[600px] h-[600px] bg-purple-100/40 rounded-full blur-3xl opacity-50" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+      <section id="hero" className="relative pt-32 pb-44 overflow-hidden min-h-screen flex items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center gap-2 bg-blue-50 text-blue-600 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-8 border border-blue-100"
+            className="inline-flex items-center gap-2 glass text-brand-blue px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-[0.2em] mb-10 shadow-soft"
           >
-            <Sparkles className="w-3.5 h-3.5" /> Trusted by 500+ Students
+            <Sparkles className="w-4 h-4" /> Solving 5,000+ Doubts Weekly
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            <h1 className="text-6xl md:text-8xl font-black tracking-tighter text-slate-900 mb-8 leading-[0.9]">
+            <h1 className="text-6xl md:text-[8rem] font-display font-black tracking-tight text-slate-900 mb-10 leading-[0.85]">
               Ask Doubts <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">Without Fear.</span>
+              <span className="text-gradient">Without Fear.</span>
             </h1>
-            <p className="text-xl md:text-2xl text-slate-500 max-w-3xl mx-auto mb-12 font-black leading-tight uppercase tracking-tighter">
-              Build Real Confidence.
+            <p className="text-xl md:text-2xl text-slate-500 max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
+              AI solves basics instantly. Expert teachers guide your mastery. <br className="hidden md:block" />
+              The judgment-free zone where curiosity builds confidence.
             </p>
-            <p className="text-lg text-slate-500 max-w-2xl mx-auto mb-12 font-medium leading-relaxed">
-              The judgment-free zone where elite AI tutors solve your basics instantly, and verified teachers guide your mastery.
-            </p>
-            <div className="flex flex-wrap justify-center gap-6">
-              <button 
+            
+            <div className="flex flex-col sm:flex-row justify-center gap-6 items-center">
+              <motion.button 
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => handleJoin('student')}
-                className="group flex items-center gap-3 bg-slate-900 text-white px-10 py-6 rounded-[2rem] font-bold text-xl hover:bg-blue-600 transition-all shadow-2xl shadow-slate-200 active:scale-[0.98]"
+                className="group w-full sm:w-auto flex items-center justify-center gap-4 bg-slate-900 text-white px-12 py-6 rounded-2xl font-black text-xl transition-all shadow-[0_20px_50px_-15px_rgba(15,23,42,0.3)] hover:shadow-blue-200"
               >
-                I'm a Student <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
-              </button>
-              <button 
+                I'm a Student <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
+              </motion.button>
+              <motion.button 
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => handleJoin('teacher')}
-                className="flex items-center gap-3 bg-white text-slate-900 border-2 border-slate-100 px-10 py-6 rounded-[2rem] font-bold text-xl hover:border-slate-300 transition-all active:scale-[0.98]"
+                className="w-full sm:w-auto flex items-center justify-center gap-4 bg-white text-slate-900 border border-slate-200 px-12 py-6 rounded-2xl font-black text-xl transition-all hover:bg-slate-50 shadow-soft"
               >
                 Join as Teacher
-              </button>
+              </motion.button>
             </div>
           </motion.div>
           
-          {/* Dashboard Preview Mockup */}
+          {/* Dash Preview */}
           <motion.div 
             initial={{ opacity: 0, y: 100 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 1 }}
-            className="mt-24 max-w-5xl mx-auto rounded-[3rem] overflow-hidden border-8 border-slate-900 shadow-2xl shadow-indigo-200/50"
+            className="mt-32 max-w-6xl mx-auto rounded-[3.5rem] overflow-hidden border border-white/50 shadow-glass glass"
           >
-            <div className="bg-slate-900 h-10 flex items-center gap-2 px-6">
-               <div className="w-3 h-3 bg-red-500 rounded-full" />
-               <div className="w-3 h-3 bg-yellow-500 rounded-full" />
-               <div className="w-3 h-3 bg-green-500 rounded-full" />
+            <div className="bg-white/40 h-12 flex items-center gap-2 px-8 border-b border-white/50">
+               <div className="w-3 h-3 bg-red-400/40 rounded-full" />
+               <div className="w-3 h-3 bg-yellow-400/40 rounded-full" />
+               <div className="w-3 h-3 bg-green-400/40 rounded-full" />
             </div>
             <img 
               src="https://images.unsplash.com/photo-1531403001884-26976be003f6?q=80&w=2070&auto=format&fit=crop" 
-              alt="AskSpark App Interface" 
-              className="w-full h-auto object-cover grayscale-[0.2]"
+              alt="AskSpark App Interface - A modern dashboard for student doubt resolution" 
+              loading="lazy"
+              className="w-full h-auto object-cover grayscale-[0.3] opacity-90"
             />
           </motion.div>
         </div>
@@ -162,11 +162,31 @@ export default function Landing() {
                <p className="text-lg text-slate-500 mb-10 leading-relaxed font-medium">
                  We are a team of First-Year EEE students who saw how fear of judgment kills curiosity. AskSpark isn't just an app; it's a movement to make "thinking out loud" safe again.
                </p>
-               <div className="space-y-6">
-                  <TeamItem name="Rohit Kumar" role="Architect & Founder" />
-                  <TeamItem name="P. Rohit" role="Lead Developer" />
-                  <TeamItem name="Nehal" role="Product Designer" />
-                  <TeamItem name="K. Hemanth" role="System Engineer" />
+               <div className="grid sm:grid-cols-2 gap-8">
+                  <TeamItem 
+                     name="Rohit Kumar" 
+                     role="Leader" 
+                     initials="RK" 
+                     imageUrl="https://images.unsplash.com/photo-1558222218-b7b54eede3f3?q=100&w=600&auto=format&fit=crop"
+                   />
+                  <TeamItem 
+                     name="Nehal" 
+                     role="Designer" 
+                     initials="N" 
+                     imageUrl="https://images.unsplash.com/photo-1533929702053-9986939ea193?q=100&w=600&auto=format&fit=crop"
+                   />
+                  <TeamItem 
+                     name="K. Hemanth" 
+                     role="Developer" 
+                     initials="KH" 
+                     imageUrl="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=100&w=600&auto=format&fit=crop"
+                   />
+                  <TeamItem 
+                     name="P. Rohit" 
+                     role="Tester" 
+                     initials="PR" 
+                     imageUrl="https://images.unsplash.com/photo-1590086782792-42dd2350140d?q=100&w=600&auto=format&fit=crop"
+                   />
                </div>
              </div>
              <div className="relative">
@@ -192,23 +212,30 @@ export default function Landing() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20">
+      <section className="py-32">
          <div className="max-w-7xl mx-auto px-4">
-            <div className="bg-gradient-to-tr from-blue-600 via-indigo-700 to-purple-800 rounded-[4rem] p-16 md:p-24 text-center text-white relative overflow-hidden shadow-2xl shadow-indigo-300">
-               <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10" />
+            <div className="bg-gradient-to-tr from-slate-900 via-indigo-950 to-slate-900 rounded-[5rem] p-16 md:p-32 text-center text-white relative overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)]">
+               <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20" />
                <motion.div 
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                className="relative"
+                viewport={{ once: true }}
+                className="relative z-10"
                >
-                  <h2 className="text-4xl md:text-7xl font-black mb-8 tracking-tighter">Ready to ignite <br /> your curiosity?</h2>
-                  <p className="text-xl md:text-2xl text-blue-100 mb-12 max-w-2xl mx-auto font-medium opacity-80">
-                    Join thousands of students who are building confidence one doubt at a time.
+                  <Sparkles className="w-16 h-16 text-blue-400 mx-auto mb-10 animate-bounce" />
+                  <h2 className="text-5xl md:text-8xl font-black mb-10 tracking-tighter leading-[0.9]">Ready to ignite <br /> your curiosity?</h2>
+                  <p className="text-xl md:text-3xl text-blue-200/60 mb-16 max-w-2xl mx-auto font-black uppercase tracking-widest italic leading-tight">
+                    Join the ranks of students who are building power, one question at a time.
                   </p>
-                  <div className="flex flex-wrap justify-center gap-4">
-                    <button onClick={() => handleJoin('student')} className="bg-white text-blue-700 px-10 py-5 rounded-[2rem] font-black text-xl hover:bg-blue-50 transition-all active:scale-95 shadow-xl">
-                      Get Started for Free
-                    </button>
+                  <div className="flex flex-wrap justify-center gap-6">
+                    <motion.button 
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => handleJoin('student')} 
+                      className="bg-blue-600 text-white px-14 py-6 rounded-full font-black text-2xl hover:bg-blue-500 transition-all shadow-2xl shadow-blue-500/20"
+                    >
+                      Start Free Journey
+                    </motion.button>
                   </div>
                </motion.div>
             </div>
@@ -224,9 +251,9 @@ export default function Landing() {
              <span className="text-2xl font-black tracking-tighter">AskSpark</span>
           </div>
           <div className="flex items-center gap-10 text-sm font-bold text-slate-500 uppercase tracking-widest">
-             <Link to="/chat" className="hover:text-blue-600">Privacy</Link>
-             <Link to="/live" className="hover:text-blue-600">Terms</Link>
-             <Link to="/" className="hover:text-blue-600">Contact</Link>
+             <Link to="/" className="hover:text-blue-600">Home</Link>
+             <Link to="/chat" className="hover:text-blue-600">Community</Link>
+             <Link to="/live" className="hover:text-blue-600">Live</Link>
           </div>
           <p className="text-slate-400 font-medium italic">Built with <Heart className="inline w-4 h-4 text-red-500 mx-1" /> for the future of learning.</p>
         </div>
@@ -236,39 +263,48 @@ export default function Landing() {
 }
 
 function FeatureCard({ span, icon: Icon, title, desc, color, img }: any) {
+  const isWhite = color === 'bg-white';
+  
   return (
     <motion.div 
-      whileHover={{ scale: 1.01 }}
-      className={`${span} ${color} rounded-[3rem] p-10 flex flex-col justify-between relative overflow-hidden group shadow-lg`}
+      whileHover={{ y: -5, scale: 1.02 }}
+      className={`${span} glass rounded-[3rem] p-12 flex flex-col justify-between relative overflow-hidden group shadow-soft border-white/50 h-[400px]`}
     >
       {img && (
-        <div className="absolute inset-0 -z-10">
-          <img src={img} className="w-full h-full object-cover opacity-10 group-hover:scale-110 transition-transform duration-700" alt={title} />
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <img src={img} className="w-full h-full object-cover opacity-5 group-hover:scale-110 transition-transform duration-1000" alt={title} loading="lazy" />
         </div>
       )}
       <div>
-        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-8 ${color.includes('bg-white') ? 'bg-slate-50 text-blue-600' : 'bg-white/10 text-white'}`}>
-           <Icon className="w-7 h-7" />
+        <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-10 bg-gradient-to-tr ${color === 'bg-indigo-600' ? 'from-indigo-600 to-purple-600' : color === 'bg-blue-600' ? 'from-blue-600 to-indigo-600' : 'from-slate-800 to-slate-900'} text-white shadow-lg`}>
+           <Icon className="w-8 h-8" />
         </div>
-        <h3 className="text-3xl font-black mb-4 tracking-tight leading-[0.9]">{title}</h3>
-        <p className={`${color.includes('bg-white') ? 'text-slate-500' : 'text-white/70'} text-lg font-medium leading-relaxed`}>{desc}</p>
+        <h3 className="text-3xl font-display font-black mb-6 tracking-tight text-slate-900">{title}</h3>
+        <p className="text-slate-500 text-lg font-medium leading-relaxed">{desc}</p>
       </div>
-      <div className="mt-8 flex justify-end">
-         <ArrowRight className="w-8 h-8 opacity-20" />
+      <div className="mt-10 flex justify-end">
+         <div className="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition-all">
+            <ArrowRight className="w-6 h-6" />
+         </div>
       </div>
     </motion.div>
   );
 }
 
-function TeamItem({ name, role }: { name: string, role: string }) {
+function TeamItem({ name, role, imageUrl, initials }: { name: string, role: string, imageUrl?: string, initials?: string }) {
   return (
-    <div className="flex items-center gap-4 group">
-       <div className="w-12 h-12 bg-slate-100 rounded-2xl flex items-center justify-center font-bold text-slate-400 group-hover:bg-blue-600 group-hover:text-white transition-all">
-          <GraduationCap className="w-6 h-6" />
+    <div className="flex items-center gap-5 group">
+       <div className="w-16 h-16 bg-slate-50 rounded-[1.25rem] flex items-center justify-center font-black text-slate-400 group-hover:bg-blue-600 group-hover:text-white transition-all overflow-hidden border border-slate-100 shadow-sm relative">
+          {imageUrl ? (
+            <img src={imageUrl} alt={name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          ) : (
+            <span className="text-xl uppercase tracking-tighter">{initials || name.charAt(0)}</span>
+          )}
+          <div className="absolute inset-0 bg-gradient-to-tr from-blue-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
        </div>
        <div>
-          <h4 className="font-bold text-slate-900">{name}</h4>
-          <p className="text-slate-400 text-xs font-bold uppercase tracking-widest">{role}</p>
+          <h4 className="font-bold text-slate-900 group-hover:text-blue-600 transition-colors leading-tight">{name}</h4>
+          <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest mt-1">{role}</p>
        </div>
     </div>
   );

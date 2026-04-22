@@ -56,9 +56,10 @@ export default function StudentDashboard() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+    <div className="bg-saas-mesh min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Header Section */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <motion.div 
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -81,10 +82,10 @@ export default function StudentDashboard() {
 
       <div className="grid lg:grid-cols-12 gap-10">
         {/* Left Column: Stats & Doubts */}
-        <div className="lg:col-span-8 space-y-10">
+        <div className="lg:col-span-8 space-y-12">
           
           {/* Stats Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {loading ? (
               [1, 2, 3, 4].map(i => <VisualSkeleton key={i} type="stat" />)
             ) : (
@@ -94,13 +95,13 @@ export default function StudentDashboard() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.1 }}
-                  className="bg-white p-6 rounded-[2.5rem] border border-slate-100 shadow-sm hover:shadow-md transition-shadow group relative overflow-hidden"
+                  className="glass p-8 rounded-[3rem] border-white shadow-soft hover:shadow-xl transition-all group relative overflow-hidden"
                 >
-                  <div className={`absolute top-0 right-0 w-12 h-12 ${s.bg} rounded-bl-[2.5rem] flex items-center justify-center -translate-y-2 translate-x-2 transition-transform group-hover:translate-y-0 group-hover:translate-x-0`}>
-                     <s.icon className={`w-4 h-4 ${s.color}`} />
+                  <div className={`absolute top-0 right-0 w-14 h-14 ${s.bg} rounded-bl-[3rem] flex items-center justify-center -translate-y-2 translate-x-2 transition-transform group-hover:translate-y-0 group-hover:translate-x-0`}>
+                     <s.icon className={`w-5 h-5 ${s.color}`} />
                   </div>
-                  <div className="text-3xl font-black text-slate-900 mb-1">{s.value}</div>
-                  <div className="text-[10px] font-bold text-slate-400 capitalize tracking-widest">{s.label}</div>
+                  <div className="text-4xl font-black text-slate-900 mb-1 tracking-tighter">{s.value}</div>
+                  <div className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">{s.label}</div>
                 </motion.div>
               ))
             )}
@@ -222,13 +223,14 @@ export default function StudentDashboard() {
           </div>
         </div>
       </div>
+      </div>
     </div>
   );
 }
 
 function QuickAction({ to, icon: Icon, label, desc }: any) {
   return (
-    <Link to={to} className="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm hover:border-blue-200 hover:shadow-md transition-all group">
+    <Link to={to} className="glass p-6 rounded-[2rem] border-white shadow-soft hover:shadow-md transition-all group">
        <div className="bg-slate-50 w-12 h-12 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-blue-50 transition-colors">
           <Icon className="w-6 h-6 text-slate-400 group-hover:text-blue-600" />
        </div>
@@ -251,33 +253,35 @@ function DoubtCard({ doubt, onClick }: { doubt: any, onClick: () => void }) {
   return (
     <motion.div 
       layout
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, scale: 0.98 }}
+      animate={{ opacity: 1, scale: 1 }}
       onClick={onClick}
-      className="bg-white p-6 rounded-[2.5rem] border border-slate-100 hover:border-blue-100 transition-all group shadow-sm hover:shadow-md cursor-pointer flex items-center justify-between"
+      className="glass p-8 rounded-[3rem] border-white hover:border-blue-200 transition-all group shadow-soft hover:shadow-2xl hover:shadow-blue-50/50 cursor-pointer flex items-center justify-between"
     >
-      <div className="flex gap-6 items-center flex-1 min-w-0">
-        <div className="hidden sm:flex w-14 h-14 rounded-2xl bg-slate-50 items-center justify-center text-slate-400 group-hover:bg-blue-50 group-hover:text-blue-500 transition-colors shrink-0">
+      <div className="flex gap-8 items-center flex-1 min-w-0">
+        <div className="hidden sm:flex w-20 h-20 rounded-[2rem] bg-slate-50 items-center justify-center text-slate-400 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500 shrink-0 shadow-inner overflow-hidden">
            {doubt.imageUrl ? (
-             <img src={doubt.imageUrl} className="w-full h-full object-cover rounded-2xl" alt="attachment" />
+             <img src={doubt.imageUrl} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="attachment" />
            ) : (
-             <Zap className="w-6 h-6" />
+             <Zap className="w-8 h-8 group-hover:rotate-12 transition-transform" />
            )}
         </div>
         <div className="flex-1 min-w-0">
-           <div className="flex items-center gap-2 mb-1">
-              <span className={`px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest border ${current.bg} ${current.text} border-transparent`}>
-                <Icon className="w-2 h-2 inline-block mr-1 mb-0.5" /> {current.label}
+           <div className="flex items-center gap-3 mb-3">
+              <span className={`px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.15em] border ${current.bg} ${current.text} border-transparent shadow-sm`}>
+                <Icon className="w-3 h-3 inline-block mr-1.5 mb-0.5" /> {current.label}
               </span>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{doubt.subject || 'General'}</span>
+              <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest bg-slate-50 px-3 py-1 rounded-full">{doubt.subject || 'General'}</span>
            </div>
-           <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1 truncate">{doubt.question}</h3>
-           <p className="text-slate-400 text-xs font-medium flex items-center gap-1.5 mt-1">
+           <h3 className="text-2xl font-black text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1 truncate tracking-tight">{doubt.question}</h3>
+           <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-2 mt-2 opacity-60">
               <Clock className="w-3 h-3" /> {doubt.createdAt?.seconds ? new Date(doubt.createdAt.seconds * 1000).toLocaleDateString() : 'Just now'}
            </p>
         </div>
       </div>
-      <ArrowRight className="w-5 h-5 text-slate-200 group-hover:text-blue-500 group-hover:translate-x-1 transition-all ml-4 shrink-0" />
+      <div className="bg-slate-50 p-4 rounded-full group-hover:bg-blue-600 group-hover:text-white transition-all ml-6 shrink-0">
+        <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
+      </div>
     </motion.div>
   );
 }

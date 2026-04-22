@@ -1,13 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { loginWithGoogle, logout } from '../lib/firebase';
-import { Sparkles, LogIn, LogOut, User, LayoutDashboard, Bell, Search, Menu } from 'lucide-react';
-import { motion } from 'motion/react';
+import { Sparkles, LogIn, LogOut, User, LayoutDashboard, Bell, Search, Menu, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 
 export default function Navbar() {
   const { user, profile } = useAuth() as any;
   const navigate = useNavigate();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleLogin = async () => {
     try {
@@ -24,27 +25,39 @@ export default function Navbar() {
     }
   };
 
+  const navLinks = [
+    { to: '/chat', label: 'Community' },
+    { to: '/live', label: 'Live', isLive: true },
+  ];
+
   return (
-    <nav className="sticky top-0 z-[100] bg-white/70 backdrop-blur-2xl border-b border-slate-100/50">
+    <nav className="sticky top-0 z-[100] glass border-b border-white/50 shadow-soft">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20 items-center">
           <Link to="/" className="flex items-center gap-4 group">
             <motion.div 
-              whileHover={{ rotate: 180 }}
-              className="bg-slate-900 p-2.5 rounded-2xl shadow-2xl shadow-slate-200"
+              whileHover={{ rotate: 360, scale: [1, 1.15, 1] }}
+              transition={{ scale: { repeat: Infinity, duration: 1.5, ease: "easeInOut" }, rotate: { duration: 0.8 } }}
+              className="bg-slate-900 p-2.5 rounded-2xl shadow-xl shadow-slate-200"
             >
               <Sparkles className="w-5 h-5 text-white" />
             </motion.div>
-            <span id="logo-text" className="text-2xl font-black tracking-tighter text-slate-900 group-hover:text-blue-600 transition-colors">
+            <span id="logo-text" className="text-2xl font-black tracking-tighter text-slate-900 group-hover:text-brand-blue transition-colors font-display">
               AskSpark
             </span>
           </Link>
 
           <div className="hidden lg:flex items-center gap-12">
-            <Link to="/chat" className="text-xs font-black text-slate-400 hover:text-slate-900 transition-colors uppercase tracking-[0.2em]">Community</Link>
-            <Link to="/live" className="text-xs font-black text-slate-400 hover:text-slate-900 transition-colors uppercase tracking-[0.2em] flex items-center gap-2">
-               <div className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse" /> Live
-            </Link>
+            {navLinks.map(link => (
+               <Link 
+                key={link.to} 
+                to={link.to} 
+                className="text-xs font-black text-slate-400 hover:text-slate-900 transition-colors uppercase tracking-[0.2em] flex items-center gap-2"
+               >
+                 {link.isLive && <div className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse" />}
+                 {link.label}
+               </Link>
+            ))}
             {user && (
                <Link 
                 to={profile?.role === 'teacher' ? '/dashboard/teacher' : '/dashboard/student'} 
@@ -63,7 +76,7 @@ export default function Navbar() {
 
             {user ? (
               <div className="flex items-center gap-2">
-                <button className="relative p-3 rounded-2xl hover:bg-slate-50 text-slate-400 hover:text-slate-900 transition-all group">
+                <button className="relative hidden sm:block p-3 rounded-2xl hover:bg-slate-50 text-slate-400 hover:text-slate-900 transition-all group">
                    <Bell className="w-5 h-5" />
                    <span className="absolute top-3 right-3 w-2 h-2 bg-blue-600 rounded-full border-2 border-white group-hover:scale-110 transition-transform" />
                 </button>
@@ -74,10 +87,10 @@ export default function Navbar() {
                     <User className="w-5 h-5" />
                   )}
                 </Link>
-                <div className="w-px h-8 bg-slate-100 mx-2" />
+                <div className="hidden sm:block w-px h-8 bg-slate-100 mx-2" />
                 <button 
                   onClick={logout}
-                  className="bg-slate-100 text-slate-400 p-3 rounded-2xl hover:bg-red-50 hover:text-red-500 transition-all"
+                  className="hidden sm:block bg-slate-100 text-slate-400 p-3 rounded-2xl hover:bg-red-50 hover:text-red-500 transition-all"
                 >
                   <LogOut className="w-5 h-5" />
                 </button>
@@ -90,12 +103,60 @@ export default function Navbar() {
                 Sign In
               </button>
             )}
-            <button className="lg:hidden p-3 rounded-2xl bg-slate-50 text-slate-600">
-               <Menu className="w-6 h-6" />
+            <button 
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="lg:hidden p-3 rounded-2xl bg-slate-50 text-slate-600 hover:bg-slate-100 transition-all"
+            >
+               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
       </div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="lg:hidden bg-white border-t border-slate-100 overflow-hidden"
+          >
+            <div className="px-4 py-8 space-y-6">
+              {navLinks.map(link => (
+                <Link 
+                  key={link.to}
+                  to={link.to}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="block text-lg font-black text-slate-900 uppercase tracking-widest hover:text-blue-600 transition-colors"
+                >
+                  {link.label} {link.isLive && '🔴'}
+                </Link>
+              ))}
+              {user && (
+                <Link 
+                  to={profile?.role === 'teacher' ? '/dashboard/teacher' : '/dashboard/student'} 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center gap-3 text-lg font-black text-blue-600 uppercase tracking-widest"
+                >
+                  <LayoutDashboard className="w-5 h-5" /> Dashboard
+                </Link>
+              )}
+              {user && (
+                <button 
+                  onClick={() => {
+                    logout();
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="flex items-center gap-3 text-lg font-black text-red-500 uppercase tracking-widest"
+                >
+                  <LogOut className="w-5 h-5" /> Sign Out
+                </button>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }

@@ -1,3 +1,9 @@
 User-agent: *
 Allow: /
-Sitemap: https://askspark.ais.studio/sitemap.xml
+Allow: /learning
+Allow: /blog
+Disallow: /dashboard/
+Disallow: /profile/
+Disallow: /api/
+
+Sitemap: https://gen-lang-client-0898927156.web.app/sitemap.xml

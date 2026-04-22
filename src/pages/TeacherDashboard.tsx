@@ -47,9 +47,10 @@ export default function TeacherDashboard() {
   const subjects = ['All', 'Mathematics', 'Physics', 'Programming', 'Chemistry', 'Biology'];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+    <div className="bg-saas-mesh min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Header Section */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <motion.div 
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -183,7 +184,8 @@ export default function TeacherDashboard() {
         </div>
       </div>
     </div>
-  );
+  </div>
+);
 }
 
 function TeacherStatCard({ icon: Icon, label, value, color, bg }: any) {
@@ -191,7 +193,7 @@ function TeacherStatCard({ icon: Icon, label, value, color, bg }: any) {
     <motion.div 
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white p-8 rounded-[3rem] border border-slate-100 shadow-sm hover:shadow-xl transition-all relative overflow-hidden group"
+      className="glass p-8 rounded-[3rem] border-white shadow-soft hover:shadow-xl transition-all relative overflow-hidden group"
     >
        <div className={`p-4 rounded-3xl ${bg} ${color} w-fit mb-6 transition-transform group-hover:scale-110`}>
           <Icon className="w-6 h-6" />
@@ -212,53 +214,66 @@ function TeacherDoubtCard({ doubt, onClick }: { doubt: any, onClick: () => void 
       layout
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="bg-white p-10 rounded-[4rem] border border-slate-100 shadow-sm hover:shadow-2xl hover:shadow-slate-100 transition-all group overflow-hidden relative"
+      className="glass p-10 rounded-[3.5rem] border-white shadow-soft hover:shadow-2xl hover:shadow-indigo-50 transition-all group overflow-hidden relative"
     >
-      <div className={`absolute left-0 top-0 bottom-0 w-3 ${isAIAssisted ? 'bg-indigo-600' : 'bg-orange-500'}`} />
+      <div className={`absolute left-0 top-0 bottom-0 w-4 ${isAIAssisted ? 'bg-indigo-600' : 'bg-orange-500 animate-pulse'}`} />
       
-      <div className="flex flex-col md:flex-row items-start justify-between gap-10">
+      <div className="flex flex-col md:flex-row items-start justify-between gap-12">
          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-3 mb-6">
-               <div className="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-black text-xl shadow-lg">
+            <div className="flex items-center gap-4 mb-8">
+               <div className="w-16 h-16 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-black text-2xl shadow-2xl shrink-0">
                   {doubt.studentName.charAt(0)}
                </div>
                <div>
-                  <h4 className="font-black text-slate-900 text-lg leading-tight uppercase tracking-widest">{doubt.studentName}</h4>
-                  <p className="text-indigo-600 text-[10px] font-black uppercase tracking-widest flex items-center gap-1">
-                     <Clock className="w-3 h-3" /> {new Date(doubt.createdAt?.seconds * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                  </p>
+                  <h4 className="font-black text-slate-900 text-xl leading-tight uppercase tracking-tighter">{doubt.studentName}</h4>
+                  <div className="flex items-center gap-3 mt-1">
+                    <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-1.5 bg-slate-50 px-2 py-1 rounded-lg">
+                       <Clock className="w-3 h-3" /> {new Date(doubt.createdAt?.seconds * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    </p>
+                    {isAIAssisted && (
+                      <span className="text-indigo-600 text-[10px] font-black uppercase tracking-widest flex items-center gap-1.5 animate-pulse">
+                        <Sparkles className="w-3 h-3" /> AI Draft Ready
+                      </span>
+                    )}
+                  </div>
                </div>
             </div>
 
-            <h3 className="text-3xl font-black text-slate-900 mb-4 tracking-tighter leading-tight group-hover:text-indigo-600 transition-colors cursor-pointer" onClick={onClick}>
+            <h3 className="text-4xl font-black text-slate-900 mb-6 tracking-tighter leading-[0.9] group-hover:text-indigo-600 transition-colors cursor-pointer" onClick={onClick}>
               {doubt.question}
             </h3>
-            <p className="text-slate-500 text-lg font-medium leading-relaxed mb-8 line-clamp-2 italic opacity-80">"{doubt.explanation}"</p>
+            <p className="text-slate-400 text-xl font-medium leading-relaxed mb-10 line-clamp-2 italic opacity-60">"{doubt.explanation}"</p>
 
-            <div className="flex items-center gap-4">
-               <div className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border ${isAIAssisted ? 'bg-indigo-50 text-indigo-600 border-indigo-100' : 'bg-orange-50 text-orange-600 border-orange-100'}`}>
+            <div className="flex flex-wrap items-center gap-3">
+               <div className={`px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-widest border shadow-sm ${isAIAssisted ? 'bg-indigo-50 text-indigo-600 border-indigo-100' : 'bg-orange-50 text-orange-600 border-orange-100'}`}>
                   {isAIAssisted ? (
-                    <span className="flex items-center gap-2"><Brain className="w-3 h-3" /> AI Responded</span>
+                    <span className="flex items-center gap-2"><Brain className="w-3.5 h-3.5" /> AI Responded</span>
                   ) : (
-                    <span className="flex items-center gap-2"><AlertCircle className="w-3 h-3" /> Needs Attention</span>
+                    <span className="flex items-center gap-2"><AlertCircle className="w-3.5 h-3.5" /> High Priority</span>
                   )}
                </div>
-               <span className="bg-slate-50 text-slate-400 px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-slate-100">{doubt.subject || 'General'}</span>
+               <span className="bg-slate-50 text-slate-400 px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-widest border border-slate-100">{doubt.subject || 'General'}</span>
             </div>
          </div>
 
-         <div className="w-full md:w-auto h-full flex flex-col justify-between items-end gap-10">
-            {doubt.imageUrl && (
-              <div className="w-32 h-32 md:w-44 md:h-44 rounded-[2.5rem] overflow-hidden border-4 border-slate-50 shadow-inner p-2 bg-slate-50 group-hover:rotate-2 transition-transform duration-500">
-                 <img src={doubt.imageUrl} alt="Context" className="w-full h-full object-cover rounded-2xl" />
+         <div className="w-full md:w-auto h-full flex flex-col justify-between items-center md:items-end gap-10 shrink-0">
+            {doubt.imageUrl ? (
+              <div className="w-40 h-40 md:w-56 md:h-56 rounded-[3rem] overflow-hidden border-8 border-slate-50 shadow-2xl p-0 transition-transform duration-700 group-hover:rotate-3">
+                 <img src={doubt.imageUrl} alt="Context" className="w-full h-full object-cover" />
+              </div>
+            ) : (
+              <div className="hidden md:flex w-40 h-40 items-center justify-center text-slate-50 opacity-10">
+                <Brain className="w-full h-full" />
               </div>
             )}
-            <button 
+            <motion.button 
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               onClick={onClick}
-              className="bg-slate-900 text-white px-10 py-5 rounded-[2rem] font-black text-lg flex items-center gap-3 hover:bg-indigo-600 transition-all active:scale-95 group shadow-xl shadow-slate-100"
+              className="w-full md:w-auto bg-slate-900 text-white px-12 py-6 rounded-full font-black text-xl flex items-center justify-center gap-3 hover:bg-indigo-600 transition-all shadow-xl shadow-slate-200"
             >
-              Solve Now <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
+              Solve Now <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
+            </motion.button>
          </div>
       </div>
     </motion.div>
