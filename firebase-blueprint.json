@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile for students or teachers",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "teacher"] },
+        "confidenceScore": { "type": "number", "description": "Student confidence score" },
+        "subjects": { "type": "array", "items": { "type": "string" }, "description": "Subjects teacher specializes in" },
+        "rating": { "type": "number", "description": "Teacher overall rating" },
+        "doubtsCount": { "type": "number", "description": "Total doubts asked/answered" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "Doubt": {
+      "title": "Doubt",
+      "description": "A doubt submitted by a student",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "question": { "type": "string" },
+        "explanation": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "ai_answered", "answered"] },
+        "aiAnswer": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "question", "status", "createdAt"]
+    },
+    "Answer": {
+      "title": "Answer",
+      "description": "A teacher's answer to a doubt",
+      "type": "object",
+      "properties": {
+        "doubtId": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "answerText": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["doubtId", "teacherId", "answerText", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/doubts/{doubtId}": {
+      "schema": "Doubt",
+      "description": "Active doubts"
+    },
+    "/answers/{answerId}": {
+      "schema": "Answer",
+      "description": "Teacher answers"
+    }
+  }
+}

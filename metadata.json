@@ -1,0 +1,6 @@
+{
+  "name": "AskSpark",
+  "description": "A modern eLearning platform where students ask doubts without fear, getting instant AI help and dedicated teacher support.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": []
+}
