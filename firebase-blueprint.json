@@ -46,6 +46,21 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["doubtId", "teacherId", "answerText", "createdAt"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "Feedback on AI or teacher responses",
+      "type": "object",
+      "properties": {
+        "doubtId": { "type": "string" },
+        "responseId": { "type": "string", "description": "Answer ID or 'ai'" },
+        "userId": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "type": { "type": "string", "enum": ["ai", "teacher"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["doubtId", "userId", "rating", "type", "createdAt"]
     }
   },
   "firestore": {
@@ -60,6 +75,10 @@
     "/answers/{answerId}": {
       "schema": "Answer",
       "description": "Teacher answers"
+    },
+    "/feedback/{feedbackId}": {
+      "schema": "Feedback",
+      "description": "User feedback on responses"
     }
   }
 }

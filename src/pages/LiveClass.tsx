@@ -111,8 +111,24 @@ export default function LiveClass() {
                </button>
             </div>
 
-            <div className="hidden md:flex items-center gap-2">
-               <div className="w-10 h-10 bg-blue-600/20 rounded-xl flex items-center justify-center text-blue-400">
+             <div className="hidden md:flex items-center gap-2">
+               <div className="flex gap-2 mr-4">
+                  {['❤️', '👏', '🔥', '💡'].map(emoji => (
+                    <button 
+                      key={emoji}
+                      className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-lg hover:-translate-y-1"
+                      onClick={() => {
+                        // Logic to show floating emoji would go here
+                      }}
+                    >
+                      {emoji}
+                    </button>
+                  ))}
+               </div>
+               <button className="bg-indigo-600 hover:bg-indigo-500 px-6 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest flex items-center gap-2 transition-all">
+                  ✋ Raise Hand
+               </button>
+               <div className="w-10 h-10 bg-blue-600/20 rounded-xl flex items-center justify-center text-blue-400 ml-4">
                   <Sparkles className="w-5 h-5" />
                </div>
                <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">Enhanced Mode</div>

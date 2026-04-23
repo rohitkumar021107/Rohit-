@@ -7,7 +7,7 @@ import {
   MessageSquare, Brain, Clock, CheckCircle, Plus, 
   ArrowRight, Trophy, Zap, BookOpen, 
   Sparkles, Layers, History, TrendingUp, Loader2,
-  AlertCircle, CheckCircle2
+  AlertCircle, CheckCircle2, Star
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import VisualSkeleton from '../components/VisualSkeleton';
@@ -51,9 +51,16 @@ export default function StudentDashboard() {
   const stats = [
     { label: 'Doubts Asked', value: doubts.length, icon: MessageSquare, color: 'text-blue-600', bg: 'bg-blue-50' },
     { label: 'Resolved', value: doubts.filter(d => d.status === 'answered').length, icon: CheckCircle, color: 'text-green-600', bg: 'bg-green-50' },
-    { label: 'AI Responses', value: doubts.filter(d => d.aiAnswer).length, icon: Brain, color: 'text-indigo-600', bg: 'bg-indigo-50' },
-    { label: 'Rank', value: '#124', icon: Trophy, color: 'text-orange-600', bg: 'bg-orange-50' },
+    { label: 'Spark Streak', value: '7 Days', icon: Zap, color: 'text-orange-600', bg: 'bg-orange-50' },
+    { label: 'Global Rank', value: '#124', icon: Trophy, color: 'text-indigo-600', bg: 'bg-indigo-50' },
   ];
+
+  // Daily Goal Logic (Mock for now, 1 doubt per day)
+  const todayDoubts = doubts.filter(d => {
+    if (!d.createdAt?.seconds) return false;
+    const date = new Date(d.createdAt.seconds * 1000);
+    return date.toDateString() === new Date().toDateString();
+  }).length;
 
   return (
     <div className="bg-saas-mesh min-h-screen">
@@ -72,12 +79,27 @@ export default function StudentDashboard() {
           </h1>
         </motion.div>
 
-        <Link 
-          to="/ask" 
-          className="bg-slate-900 text-white px-8 py-5 rounded-[2rem] font-bold text-lg flex items-center gap-3 hover:bg-blue-600 transition-all shadow-xl shadow-blue-100 active:scale-95 group"
-        >
-          <Plus className="w-5 h-5 group-hover:rotate-90 transition-transform" /> Ask New Doubt
-        </Link>
+        <div className="flex items-center gap-4">
+          <div className="hidden md:flex flex-col items-end">
+             <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Daily Spark Goal</div>
+             <div className="flex items-center gap-3">
+                <div className="w-32 h-2 bg-slate-100 rounded-full overflow-hidden">
+                   <motion.div 
+                    initial={{ width: 0 }}
+                    animate={{ width: todayDoubts > 0 ? '100%' : '20%' }}
+                    className="h-full bg-blue-600"
+                   />
+                </div>
+                <span className="text-xs font-bold text-slate-900">{todayDoubts}/1</span>
+             </div>
+          </div>
+          <Link 
+            to="/ask" 
+            className="bg-slate-900 text-white px-8 py-5 rounded-[2rem] font-bold text-lg flex items-center gap-3 hover:bg-blue-600 transition-all shadow-xl shadow-blue-100 active:scale-95 group"
+          >
+            <Plus className="w-5 h-5 group-hover:rotate-90 transition-transform" /> Ask New Doubt
+          </Link>
+        </div>
       </div>
 
       <div className="grid lg:grid-cols-12 gap-10">
@@ -219,6 +241,33 @@ export default function StudentDashboard() {
                     <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-blue-500 group-hover:translate-x-1 transition-all" />
                  </div>
                ))}
+             </div>
+          </div>
+
+          {/* Feedback Hub */}
+          <div className="bg-slate-900 p-10 rounded-[3.5rem] text-white overflow-hidden relative group">
+             <div className="absolute top-0 right-0 w-32 h-32 bg-blue-600 rounded-full blur-[100px] opacity-20 group-hover:opacity-40 transition-opacity" />
+             <Star className="w-10 h-10 mb-6 text-yellow-400 fill-yellow-400 animate-pulse" />
+             <h3 className="text-2xl font-black mb-2">Feedback Hub</h3>
+             <p className="text-slate-400 text-sm font-medium mb-8 leading-relaxed">Your feedback helps Spark AI and our teachers get better for you.</p>
+             
+             <div className="space-y-3">
+                {doubts.filter(d => d.status === 'answered').slice(0, 2).map((d) => (
+                  <Link 
+                    key={d.id}
+                    to={`/doubt/${d.id}`}
+                    className="flex items-center justify-between p-4 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 transition-all group/item"
+                  >
+                     <div className="min-w-0">
+                        <div className="text-[10px] font-black text-blue-400 uppercase tracking-widest mb-1 truncate">{d.question}</div>
+                        <div className="text-xs font-bold text-slate-200">Needs Rating</div>
+                     </div>
+                     <ArrowRight className="w-4 h-4 text-slate-500 group-hover/item:translate-x-1 transition-all" />
+                  </Link>
+                ))}
+                {doubts.filter(d => d.status === 'answered').length === 0 && (
+                   <div className="text-xs font-bold text-slate-500 italic">No answered doubts yet.</div>
+                )}
              </div>
           </div>
         </div>

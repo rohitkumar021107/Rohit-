@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { doc, onSnapshot, updateDoc, serverTimestamp, getDoc, collection, query, where, orderBy, addDoc } from 'firebase/firestore';
+import { doc, onSnapshot, updateDoc, serverTimestamp, getDoc, collection, query, where, orderBy, addDoc, limit } from 'firebase/firestore';
 import { ref, uploadString, getDownloadURL } from 'firebase/storage';
 import { db, storage } from '../lib/firebase';
 import { useAuth } from '../context/AuthContext';
@@ -9,8 +9,251 @@ import ReactMarkdown from 'react-markdown';
 import { 
   ArrowLeft, Brain, User, Send, CheckCircle, Clock, 
   Image as ImageIcon, Camera, Loader2, Sparkles, X, 
-  BookOpen, Trophy, ArrowRight, AlertCircle
+  BookOpen, Trophy, ArrowRight, AlertCircle, Star,
+  Play, Film, Sparkle
 } from 'lucide-react';
+
+// Spark Vision: AI Video Generation Component
+function SparkVisionSection({ doubt }: { doubt: any }) {
+  const [generating, setGenerating] = useState(false);
+  const [videoUrl, setVideoUrl] = useState<string | null>(null);
+  const [status, setStatus] = useState<'idle' | 'analyzing' | 'generating' | 'finalizing'>('idle');
+
+  const generateVideo = async () => {
+    setGenerating(true);
+    setStatus('analyzing');
+    
+    // In a real scenario, we would send doubt.question and doubt.subject to the Veo API
+    console.log(`Generating video for: ${doubt.question} (Subject: ${doubt.subject})`);
+    
+    // Simulate Veo generation lifecycle
+    setTimeout(() => setStatus('generating'), 3000);
+    setTimeout(() => setStatus('finalizing'), 7000);
+    setTimeout(() => {
+      setGenerating(false);
+      setVideoUrl('https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4'); 
+      setStatus('idle');
+    }, 10000);
+  };
+
+  return (
+    <div className="relative">
+      <div className="absolute -left-[41px] top-0 w-5 h-5 rounded-full bg-blue-500 border-4 border-white shadow-lg z-10" />
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.98 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="bg-slate-900 rounded-[2.5rem] p-10 text-white shadow-2xl relative overflow-hidden group"
+      >
+        <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600 rounded-full blur-[120px] opacity-20 -translate-y-1/2 translate-x-1/2 group-hover:opacity-30 transition-opacity" />
+        
+        <div className="flex items-center justify-between mb-8">
+           <div className="flex items-center gap-4">
+              <div className="bg-blue-600 p-3 rounded-2xl shadow-xl shadow-blue-900/40">
+                 <Film className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                 <h4 className="font-black text-xl tracking-tight">Teacher's Spark Vision <span className="text-[10px] bg-blue-500/20 px-2 py-0.5 rounded-full border border-blue-500/30 ml-2">Veo Powered</span></h4>
+                 <p className="text-blue-300 text-[10px] font-black uppercase tracking-widest leading-none mt-1">Generate visual resources for the student</p>
+              </div>
+           </div>
+        </div>
+
+        {!videoUrl ? (
+          <div className="text-center py-12 bg-white/5 rounded-[2rem] border border-white/10 border-dashed">
+            {generating ? (
+              <div className="space-y-6">
+                 <div className="relative inline-block">
+                    <Loader2 className="w-16 h-16 text-blue-500 animate-spin" />
+                    <Sparkles className="w-6 h-6 text-blue-300 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+                 </div>
+                 <div className="space-y-2 px-6">
+                    <p className="text-xl font-bold tracking-tight capitalize">{status} video for "{doubt.subject}"...</p>
+                    <p className="text-blue-300/60 text-[10px] font-black uppercase tracking-widest animate-pulse max-w-md mx-auto">
+                      Processing: {doubt.question.slice(0, 100)}{doubt.question.length > 100 ? '...' : ''}
+                    </p>
+                 </div>
+              </div>
+            ) : (
+              <>
+                <div className="bg-blue-600/20 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                   <Play className="w-10 h-10 text-blue-400" />
+                </div>
+                <h5 className="text-xl font-bold mb-3 tracking-tight">Generate Video Resource</h5>
+                <p className="text-slate-400 font-medium max-w-sm mx-auto text-sm mb-8 leading-relaxed">
+                  Synthesize a cinematic explanation for <strong>{doubt.subject}</strong> based on this student's specific doubt.
+                </p>
+                <button 
+                  onClick={generateVideo}
+                  className="bg-white text-slate-900 px-10 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-blue-600 hover:text-white transition-all shadow-xl active:scale-95"
+                >
+                  Generate with Veo
+                </button>
+              </>
+            )}
+          </div>
+        ) : (
+          <div className="space-y-6">
+             <div className="rounded-[2.5rem] overflow-hidden border border-white/10 shadow-3xl bg-black aspect-video relative group/vid">
+                <video 
+                  src={videoUrl} 
+                  controls 
+                  autoPlay
+                  className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+                />
+                <div className="absolute top-6 right-6 bg-slate-900/60 backdrop-blur-md px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest border border-white/10">
+                   Veo Visual Asset
+                </div>
+             </div>
+             <div className="bg-white/5 p-6 rounded-2xl border border-white/10 flex items-start gap-4">
+                <div className="p-2 bg-blue-600/20 rounded-lg">
+                   <Sparkles className="w-4 h-4 text-blue-400" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-black text-blue-400 uppercase tracking-[0.2em] mb-1">Generated Context</p>
+                  <p className="text-sm font-medium leading-relaxed opacity-80 text-blue-50">
+                    Calculated for: <span className="text-white italic">{doubt.question.slice(0, 80)}...</span>
+                  </p>
+                </div>
+             </div>
+          </div>
+        )}
+      </motion.div>
+    </div>
+  );
+}
+
+// Feedback loop for AI
+function FeedbackForm({ doubtId, responseId, type, onSubmitted }: { doubtId: string, responseId: string, type: 'ai' | 'teacher', onSubmitted?: () => void }) {
+  const { user } = useAuth();
+  const [rating, setRating] = useState(0);
+  const [hover, setHover] = useState(0);
+  const [comment, setComment] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [existingFeedback, setExistingFeedback] = useState<any>(null);
+
+  useEffect(() => {
+    if (!user || !responseId) return;
+    
+    // Check if user already gave feedback
+    const q = query(
+      collection(db, 'feedback'),
+      where('responseId', '==', responseId),
+      where('userId', '==', user.uid),
+      limit(1)
+    );
+
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      if (!snapshot.empty) {
+        setExistingFeedback(snapshot.docs[0].data());
+        setSubmitted(true);
+      }
+    });
+
+    return unsubscribe;
+  }, [user, responseId]);
+
+  const handleSubmit = async () => {
+    if (rating === 0 || submitting || !user) return;
+    setSubmitting(true);
+    try {
+      await addDoc(collection(db, 'feedback'), {
+        doubtId,
+        responseId,
+        type,
+        userId: user.uid,
+        userName: user.displayName || 'Student',
+        rating,
+        comment,
+        createdAt: serverTimestamp()
+      });
+      setSubmitted(true);
+      if (onSubmitted) onSubmitted();
+    } catch (err) {
+      console.error("Feedback failed", err);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (submitted) {
+    return (
+      <motion.div 
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="bg-slate-50/50 border border-slate-100 rounded-3xl p-6"
+      >
+        <div className="flex items-center justify-between mb-3">
+           <div className="flex items-center gap-2">
+              <div className="flex gap-0.5">
+                {[1, 2, 3, 4, 5].map((s) => (
+                  <Star 
+                    key={s} 
+                    className={`w-3 h-3 ${s <= (existingFeedback?.rating || rating) ? 'fill-yellow-400 text-yellow-400' : 'text-slate-200'}`} 
+                  />
+                ))}
+              </div>
+              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Your Feedback</span>
+           </div>
+           <CheckCircle className="w-4 h-4 text-green-500" />
+        </div>
+        {existingFeedback?.comment || comment ? (
+           <p className="text-xs text-slate-500 font-medium italic leading-relaxed">
+             "{existingFeedback?.comment || comment}"
+           </p>
+        ) : (
+          <p className="text-xs text-slate-400 font-medium">You rated this response {existingFeedback?.rating || rating} stars.</p>
+        )}
+      </motion.div>
+    );
+  }
+
+  return (
+    <div className="mt-6 pt-6 border-t border-slate-50">
+      <div className="flex items-center justify-between mb-4">
+        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Rate this resolution</p>
+        {rating > 0 && <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest">{rating} Stars</span>}
+      </div>
+      <div className="flex flex-col gap-5">
+        <div className="flex gap-2">
+          {[1, 2, 3, 4, 5].map((star) => (
+            <button
+              key={star}
+              type="button"
+              onClick={() => setRating(star)}
+              onMouseEnter={() => setHover(star)}
+              onMouseLeave={() => setHover(0)}
+              className="focus:outline-none transition-all active:scale-125 hover:-translate-y-1"
+            >
+              <Star 
+                className={`w-8 h-8 transition-all duration-300 ${
+                  (hover || rating) >= star 
+                    ? 'fill-yellow-400 text-yellow-400 scale-110 drop-shadow-[0_0_12px_rgba(250,204,21,0.3)]' 
+                    : 'text-slate-200 stroke-[1.5]'
+                }`} 
+              />
+            </button>
+          ))}
+        </div>
+        <div className="flex gap-3">
+          <input
+            placeholder="Share your thoughts on this explaination..."
+            value={comment}
+            onChange={(e) => setComment(e.target.value)}
+            className="flex-1 bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4 text-sm font-medium outline-none focus:border-blue-500 transition-all text-slate-700"
+          />
+          <button
+            onClick={handleSubmit}
+            disabled={rating === 0 || submitting}
+            className="bg-slate-900 hover:bg-blue-600 text-white px-8 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest disabled:opacity-20 transition-all shadow-xl active:scale-95"
+          >
+            {submitting ? '...' : 'Submit'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function DoubtDetail() {
   const { id } = useParams();
@@ -154,6 +397,16 @@ export default function DoubtDetail() {
           <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" /> Back
         </button>
         <div className="bg-slate-50 px-6 py-2 rounded-full border border-slate-100 flex items-center gap-2">
+           <button 
+            onClick={() => {
+              navigator.clipboard.writeText(window.location.href);
+              alert("Copied link to clipboard!");
+            }}
+            className="text-[10px] font-black text-slate-400 hover:text-blue-600 transition-colors uppercase tracking-widest px-2"
+           >
+             Share Discovery
+           </button>
+           <span className="text-xs font-black text-slate-200">|</span>
            <span className="text-xs font-black text-slate-400 uppercase tracking-widest">ID: {id?.slice(0, 8)}</span>
         </div>
       </div>
@@ -221,11 +474,18 @@ export default function DoubtDetail() {
                           <p className="text-sm">"{doubt.confidenceBoost}"</p>
                        </div>
                      )}
+                     
+                     {!isTeacher && (
+                       <FeedbackForm doubtId={id!} responseId="ai" type="ai" />
+                     )}
                   </motion.div>
                </div>
              )}
 
-             {/* Teacher Solutions */}
+              {/* Spark Vision (AI Video Generation) powered by Veo - Teacher Only Tool */}
+              {isTeacher && <SparkVisionSection doubt={doubt} />}
+
+              {/* Teacher Solutions */}
              {answers.map((ans, idx) => (
                <div className="relative" key={ans.id}>
                   <div className="absolute -left-[41px] top-0 w-5 h-5 rounded-full bg-green-500 border-4 border-white shadow-lg" />
@@ -257,6 +517,12 @@ export default function DoubtDetail() {
                         <div className="rounded-2xl overflow-hidden border border-slate-100 bg-slate-50">
                            <img src={ans.imageUrl} alt="Teacher Attachment" className="w-full max-h-[400px] object-contain" />
                         </div>
+                     )}
+
+                     {!isTeacher && (
+                       <div className="border-t border-slate-50 mt-6 pt-6">
+                          <FeedbackForm doubtId={id!} responseId={ans.id} type="teacher" />
+                       </div>
                      )}
                   </motion.div>
                </div>

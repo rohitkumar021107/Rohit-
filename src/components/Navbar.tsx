@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { loginWithGoogle, logout } from '../lib/firebase';
-import { Sparkles, LogIn, LogOut, User, LayoutDashboard, Bell, Search, Menu, X } from 'lucide-react';
+import { Zap, Lightbulb, LogIn, LogOut, User, LayoutDashboard, Bell, Search, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 export default function Navbar() {
@@ -36,11 +36,38 @@ export default function Navbar() {
         <div className="flex justify-between h-20 items-center">
           <Link to="/" className="flex items-center gap-4 group">
             <motion.div 
-              whileHover={{ rotate: 360, scale: [1, 1.15, 1] }}
-              transition={{ scale: { repeat: Infinity, duration: 1.5, ease: "easeInOut" }, rotate: { duration: 0.8 } }}
-              className="bg-slate-900 p-2.5 rounded-2xl shadow-xl shadow-slate-200"
+              whileHover={{ scale: 1.1 }}
+              className="relative bg-slate-900 p-3 rounded-2xl shadow-xl shadow-slate-200 overflow-hidden"
             >
-              <Sparkles className="w-5 h-5 text-white" />
+              <motion.div
+                animate={{ 
+                  scale: [1, 1.2, 1],
+                  opacity: [0.5, 1, 0.5]
+                }}
+                transition={{ 
+                  duration: 2, 
+                  repeat: Infinity,
+                  ease: "easeInOut" 
+                }}
+                className="absolute inset-0 bg-blue-500/20 blur-xl"
+              />
+              <div className="relative flex items-center justify-center w-8 h-8">
+                <Zap className="w-8 h-8 text-blue-400 fill-blue-500/20" />
+                <motion.div
+                  animate={{ 
+                    rotate: [0, 15, -15, 0],
+                    filter: ["drop-shadow(0 0 2px #facc15)", "drop-shadow(0 0 8px #facc15)", "drop-shadow(0 0 2px #facc15)"]
+                  }}
+                  transition={{ 
+                    duration: 2, 
+                    repeat: Infinity,
+                    ease: "easeInOut" 
+                  }}
+                  className="absolute flex items-center justify-center"
+                >
+                  <Lightbulb className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400 drop-shadow-lg" />
+                </motion.div>
+              </div>
             </motion.div>
             <span id="logo-text" className="text-2xl font-black tracking-tighter text-slate-900 group-hover:text-brand-blue transition-colors font-display">
               AskSpark

@@ -17,6 +17,7 @@ export default function TeacherDashboard() {
   const [doubts, setDoubts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedSubject, setSelectedSubject] = useState('All');
+  const [selectedStatus, setSelectedStatus] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
@@ -40,8 +41,16 @@ export default function TeacherDashboard() {
 
   const filteredDoubts = doubts.filter(d => {
     const matchesSubject = selectedSubject === 'All' || d.subject === selectedSubject;
-    const matchesSearch = d.question.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchesSubject && matchesSearch;
+    const matchesStatus = selectedStatus === 'All' || 
+                         (selectedStatus === 'Pending' && d.status === 'pending') ||
+                         (selectedStatus === 'AI Answered' && d.status === 'ai_answered');
+    
+    const searchLower = searchTerm.toLowerCase();
+    const matchesSearch = d.question.toLowerCase().includes(searchLower) ||
+                         d.studentName.toLowerCase().includes(searchLower) ||
+                         (d.subject && d.subject.toLowerCase().includes(searchLower));
+                         
+    return matchesSubject && matchesStatus && matchesSearch;
   });
 
   const subjects = ['All', 'Mathematics', 'Physics', 'Programming', 'Chemistry', 'Biology'];
@@ -125,7 +134,29 @@ export default function TeacherDashboard() {
                   }`}
                  >
                    {s}
-                   {selectedSubject === s && <motion.div layoutId="dot" className="w-1.5 h-1.5 bg-white rounded-full shadow-glow" />}
+                   {selectedSubject === s && <motion.div layoutId="dot-subject" className="w-1.5 h-1.5 bg-white rounded-full shadow-glow" />}
+                 </button>
+               ))}
+             </div>
+          </div>
+
+          <div className="bg-white p-8 rounded-[3rem] border border-slate-100 shadow-sm relative overflow-hidden">
+             <h3 className="font-black text-slate-900 mb-8 flex items-center gap-2 uppercase tracking-widest text-[10px]">
+               <Clock className="w-4 h-4 text-indigo-600" /> Status
+             </h3>
+             <div className="space-y-1">
+               {['All', 'Pending', 'AI Answered'].map(s => (
+                 <button
+                  key={s}
+                  onClick={() => setSelectedStatus(s)}
+                  className={`w-full text-left px-5 py-4 rounded-2xl font-bold text-sm transition-all flex items-center justify-between group ${
+                    selectedStatus === s 
+                    ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-100' 
+                    : 'text-slate-500 hover:bg-slate-50'
+                  }`}
+                 >
+                   {s}
+                   {selectedStatus === s && <motion.div layoutId="dot-status" className="w-1.5 h-1.5 bg-white rounded-full shadow-glow" />}
                  </button>
                ))}
              </div>
@@ -151,7 +182,7 @@ export default function TeacherDashboard() {
              <input 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search by student name or question topic..." 
+              placeholder="Filter by student, subject, or question keywords..." 
               className="flex-1 bg-transparent outline-none py-4 font-bold text-slate-600 placeholder:text-slate-300 text-lg"
              />
              <div className="hidden md:flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">

@@ -209,6 +209,32 @@ export default function Profile() {
                </div>
             </motion.div>
           )}
+
+          {/* Badges Section */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="bg-white p-10 rounded-[3.5rem] border border-slate-100 shadow-xl relative overflow-hidden"
+          >
+             <h3 className="font-black text-xs uppercase tracking-widest text-slate-900 mb-8 flex items-center gap-2">
+                <Award className="w-4 h-4 text-blue-600" /> Achievements
+             </h3>
+             <div className="grid grid-cols-2 gap-4">
+                {[
+                  { icon: Zap, label: 'Fast Solver', color: 'bg-blue-50 text-blue-600' },
+                  { icon: Brain, label: 'Intuitionist', color: 'bg-indigo-50 text-indigo-600' },
+                  { icon: Heart, label: 'Kind Heart', color: 'bg-red-50 text-red-600' },
+                  { icon: Star, label: '5-Star Hub', color: 'bg-yellow-50 text-yellow-600' }
+                ].map((badge) => (
+                  <div key={badge.label} className="flex flex-col items-center gap-3 p-4 bg-slate-50 rounded-3xl border border-white group hover:bg-white hover:shadow-xl transition-all">
+                     <div className={`p-3 rounded-2xl ${badge.color} group-hover:scale-110 transition-transform`}>
+                        <badge.icon className="w-5 h-5" />
+                     </div>
+                     <span className="text-[10px] font-black uppercase tracking-tighter text-slate-400 group-hover:text-slate-900 transition-colors">{badge.label}</span>
+                  </div>
+                ))}
+             </div>
+          </motion.div>
         </div>
 
         {/* Profile Main Content */}

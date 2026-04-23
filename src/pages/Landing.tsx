@@ -152,6 +152,49 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* How it Works Section */}
+      <section className="py-32 bg-white relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-50 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 opacity-30" />
+        <div className="max-w-7xl mx-auto px-4 relative z-10">
+          <div className="text-center mb-24">
+             <div className="bg-blue-50 text-blue-600 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 inline-block">Process</div>
+             <h2 className="text-5xl md:text-7xl font-black text-slate-900 mb-6 tracking-tighter">Knowledge in <span className="text-blue-600">3 Beats.</span></h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-16 relative">
+             {/* Connector Line */}
+             <div className="hidden md:block absolute top-[60px] left-[10%] right-[10%] h-[2px] bg-slate-100 -z-10">
+                <motion.div 
+                  initial={{ width: 0 }}
+                  whileInView={{ width: '100%' }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 2, ease: "easeInOut" }}
+                  className="h-full bg-blue-600 shadow-[0_0_10px_rgba(37,99,235,0.5)]"
+                />
+             </div>
+
+             <ProcessStep 
+              num="01" 
+              title="Ignite Doubt" 
+              desc="Ask anything. Snap a photo of a problem or type your curiosity. Zero judgment, instant reception."
+              icon={Zap}
+             />
+             <ProcessStep 
+              num="02" 
+              title="AI Flash" 
+              desc="Our Spark AI identifies the subject and provides an intuitive, step-by-step resolution within seconds."
+              icon={Brain}
+             />
+             <ProcessStep 
+              num="03" 
+              title="Expert Merge" 
+              desc="Verified teachers step in for deep complexity, ensuring your intuition transforms into permanent mastery."
+              icon={GraduationCap}
+             />
+          </div>
+        </div>
+      </section>
+
       {/* Team/Mission Section */}
       <section className="py-32 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -288,6 +331,24 @@ function FeatureCard({ span, icon: Icon, title, desc, color, img }: any) {
          </div>
       </div>
     </motion.div>
+  );
+}
+
+function ProcessStep({ num, title, desc, icon: Icon }: any) {
+  return (
+    <div className="text-center group">
+       <div className="relative mb-10 inline-block">
+          <div className="absolute inset-0 bg-blue-600 rounded-[2.5rem] rotate-6 group-hover:rotate-12 transition-transform blur-lg opacity-10" />
+          <div className="relative w-32 h-32 bg-white rounded-[2.5rem] border border-slate-100 shadow-xl flex items-center justify-center group-hover:border-blue-200 transition-all">
+             <Icon className="w-12 h-12 text-slate-900 group-hover:text-blue-600 transition-colors" />
+             <div className="absolute -top-3 -right-3 w-10 h-10 bg-slate-900 text-white rounded-2xl flex items-center justify-center font-black text-xs shadow-lg">
+                {num}
+             </div>
+          </div>
+       </div>
+       <h3 className="text-2xl font-black text-slate-900 mb-4 tracking-tight">{title}</h3>
+       <p className="text-slate-500 font-medium leading-relaxed max-w-[280px] mx-auto text-sm">{desc}</p>
+    </div>
   );
 }
 

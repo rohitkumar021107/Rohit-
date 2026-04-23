@@ -155,6 +155,22 @@ export default function AskDoubt() {
                   </div>
 
                   <div className="space-y-4">
+                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] px-1">Subject Mastery Area</label>
+                    <div className="flex flex-wrap gap-2">
+                       {['Mathematics', 'Physics', 'Programming', 'Chemistry', 'Biology', 'General'].map((sub) => (
+                         <button
+                          key={sub}
+                          type="button"
+                          onClick={() => setQuestion(q => q.includes(`[${sub}]`) ? q : `[${sub}] ${q.replace(/\[.*?\]/, '').trim()}`)}
+                          className="px-4 py-2 rounded-xl bg-white/50 border border-slate-100 text-[10px] font-black uppercase tracking-widest hover:border-brand-blue hover:text-brand-blue transition-all"
+                         >
+                           {sub}
+                         </button>
+                       ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] px-1">Context / Thought Process</label>
                     <textarea 
                       placeholder="Tell us what you already know or where you felt the 'spark' fade..."
